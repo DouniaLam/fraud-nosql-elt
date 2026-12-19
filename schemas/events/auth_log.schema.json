@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthLogEvent",
+  "type": "object",
+  "required": [
+    "event_id",
+    "user_id",
+    "ip",
+    "asn",
+    "user_agent",
+    "mfa_status",
+    "result",
+    "event_time",
+    "ingest_time",
+    "source",
+    "is_fraud"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "user_id": { "type": "string", "minLength": 3 },
+    "ip": { "type": "string", "minLength": 7 },
+    "asn": { "type": "string", "pattern": "^AS[0-9]+$" },
+    "user_agent": { "type": "string", "minLength": 3 },
+    "mfa_status": { "type": "string", "enum": ["VERIFIED", "CHALLENGED", "FAILED", "NONE"] },
+    "result": { "type": "string", "enum": ["SUCCESS", "FAIL"] },
+    "geo": {
+      "type": "object",
+      "required": ["country", "city", "lat", "lon"],
+      "properties": {
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "city": { "type": "string" },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+    "event_time": { "type": "string", "format": "date-time" },
+    "ingest_time": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "enum": ["kafka", "flume", "csv", "api"] },
+    "scenario": { "type": ["string", "null"] },
+    "is_fraud": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}
