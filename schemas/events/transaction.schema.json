@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TransactionEvent",
+  "type": "object",
+  "required": [
+    "event_id",
+    "tx_id",
+    "account_id",
+    "merchant_id",
+    "amount",
+    "currency",
+    "device_fp",
+    "geo",
+    "event_time",
+    "ingest_time",
+    "source",
+    "is_fraud"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "tx_id": { "type": "string", "minLength": 3 },
+    "account_id": { "type": "string", "minLength": 3 },
+    "merchant_id": { "type": "string", "minLength": 2 },
+    "amount": { "type": "number", "exclusiveMinimum": 0 },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "device_fp": { "type": "string", "minLength": 4 },
+    "geo": {
+      "type": "object",
+      "required": ["country", "city", "lat", "lon"],
+      "properties": {
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "city": { "type": "string" },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+    "event_time": { "type": "string", "format": "date-time" },
+    "ingest_time": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "enum": ["kafka", "flume", "csv", "api"] },
+    "scenario": { "type": ["string", "null"] },
+    "is_fraud": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}
