@@ -1,0 +1,39 @@
+[
+  {
+    "rule_id": "RULE_AMOUNT_SPIKE",
+    "name": "Pic de montant inhabituel",
+    "domain": "transaction",
+    "enabled": true,
+    "threshold": 2500.0,
+    "weight": 0.45,
+    "description": "Déclenche une alerte si le montant dépasse le seuil configuré."
+  },
+  {
+    "rule_id": "RULE_MULE_DEVICE",
+    "name": "Appareil partagé suspect",
+    "domain": "transaction",
+    "enabled": true,
+    "min_accounts": 2,
+    "weight": 0.55,
+    "description": "Détecte un device_fp utilisé sur plusieurs comptes dans une fenêtre courte."
+  },
+  {
+    "rule_id": "RULE_BRUTE_FORCE",
+    "name": "Rafale d'échecs d'authentification",
+    "domain": "auth",
+    "enabled": true,
+    "window_minutes": 5,
+    "max_failures": 5,
+    "weight": 0.60,
+    "description": "Détecte plusieurs échecs MFA/login sur un même utilisateur ou IP."
+  },
+  {
+    "rule_id": "RULE_ASN_SWITCH",
+    "name": "Changement d'ASN / IP à risque",
+    "domain": "auth",
+    "enabled": true,
+    "high_risk_asns": ["AS205100", "AS9009"],
+    "weight": 0.40,
+    "description": "Signale une connexion provenant d'un ASN associé à des proxies/VPN suspects."
+  }
+]
